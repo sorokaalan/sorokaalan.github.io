@@ -45,6 +45,7 @@ button,input,select,textarea{font:inherit}
 .pill{flex:none;height:48px;padding:0 18px;border:.8px solid var(--line);border-radius:70px;background:var(--bg);color:var(--ink);cursor:pointer;font-size:15px;white-space:nowrap}
 .pill:hover{border-color:var(--ink)}
 .pill[aria-pressed=true]{background:var(--btn);color:var(--btnt);border-color:var(--btn)}
+.pill:disabled{opacity:.38;cursor:default;border-color:var(--line)}
 .pill small{opacity:.55;margin-left:6px}
 .vsep{width:1px;height:28px;background:var(--line);margin:0 6px}
 .flt input,.flt select{height:48px;border:.8px solid var(--line);background:var(--bg);color:var(--ink);padding:0 14px;font-size:16px;border-radius:0}
@@ -53,6 +54,7 @@ button,input,select,textarea{font:inherit}
 @media(max-width:700px){.vsep{display:none}.flt .wrap{gap:8px;padding-block:10px}.pill{height:38px;padding:0 14px;font-size:14px}.flt input,.flt select{height:42px;font-size:16px}.flt input{flex:1 1 55%}.flt select{flex:1 1 35%;padding:0 8px}}
 .list{padding:28px 0 64px}
 .note{font-size:13px;color:var(--mute);margin:0 0 20px}
+.note button{border:0;background:none;color:var(--red);cursor:pointer;padding:0 0 0 10px;font-size:13px;text-decoration:underline}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:40px 28px}
 .card{display:flex;flex-direction:column}
 .ph{aspect-ratio:3/2;background:var(--soft);overflow:hidden;position:relative;display:block}
@@ -169,7 +171,8 @@ const cars = RAW.filter(c=>c.title&&c.uah).map((c,i)=>{
     drive:/AWD|4WD|Quattro|4Мotion|4Motion|Direct4/i.test(c.spec)?'Повний':'Передній'};
 });
 const fmt = n => n.toLocaleString('uk-UA').replace(/[  ,]/g,' ');
-const st = {brand:'Всі',fuel:'Всі',q:'',sort:'new'};
+const ALL = 'Всі';
+const st = {brand:ALL,fuel:ALL,q:'',sort:'new'};
 if(cars.length) document.getElementById('lead').textContent = `${cars.length} перевірених авто Toyota, Lexus та інших марок у наявності в салоні на Кульпарківській, 226. Кожне пройшло огляд на офіційній СТО.`;
 
 const I = {
@@ -181,23 +184,43 @@ const I = {
  en:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10h3l2-2h5l2 2h2v3h2v-2h1v6h-1v-2h-2v3h-3l-2 2H9l-2-2H4z"/></svg>'
 };
 
-function pills(el,key,stKey,vals){
-  el.innerHTML = vals.map(v=>{const n=v==='Всі'?cars.length:cars.filter(c=>c[key]===v).length;return `<button class="pill" type="button" data-v="${esc(v)}" aria-pressed="${st[stKey]===v}">${esc(v)}<small>${n}</small></button>`}).join('');
-  el.addEventListener('click',e=>{const b=e.target.closest('.pill');if(!b)return;st[stKey]=b.dataset.v;el.querySelectorAll('.pill').forEach(x=>x.setAttribute('aria-pressed',x===b));render();});
+// фільтри: кожна група рахує кількість з урахуванням інших вибраних фільтрів
+const mQ = c => !st.q || (c.title+' '+c.spec).toLowerCase().includes(st.q.toLowerCase());
+const mB = (c,v=st.brand) => v===ALL || c.brand===v;
+const mF = (c,v=st.fuel) => v===ALL || c.fuelT===v;
+const groups = [
+  {el:document.getElementById('brands'), key:'brand', test:(c,v)=>mB(c,v)&&mF(c)&&mQ(c)},
+  {el:document.getElementById('fuels'),  key:'fuel',  test:(c,v)=>mF(c,v)&&mB(c)&&mQ(c)}
+];
+const byCount = k => [ALL,...Object.entries(cars.reduce((a,c)=>(a[c[k]]=(a[c[k]]||0)+1,a),{})).sort((a,b)=>b[1]-a[1]).map(x=>x[0])];
+groups[0].vals = byCount('brand');
+groups[1].vals = byCount('fuelT');
+for(const g of groups){
+  g.el.innerHTML = g.vals.map(v=>`<button class="pill" type="button" data-v="${esc(v)}" aria-pressed="${st[g.key]===v}">${esc(v)}<small></small></button>`).join('');
+  g.el.addEventListener('click',e=>{const b=e.target.closest('.pill');if(!b||b.disabled)return;st[g.key]=b.dataset.v;render();});
 }
-const byCount = k => ['Всі',...Object.entries(cars.reduce((a,c)=>(a[c[k]]=(a[c[k]]||0)+1,a),{})).sort((a,b)=>b[1]-a[1]).map(x=>x[0])];
-pills(document.getElementById('brands'),'brand','brand',byCount('brand'));
-pills(document.getElementById('fuels'),'fuelT','fuel',byCount('fuelT'));
+function updatePills(){
+  for(const g of groups){
+    g.el.querySelectorAll('.pill').forEach(b=>{
+      const v=b.dataset.v, n=cars.filter(c=>g.test(c,v)).length, on=st[g.key]===v;
+      b.querySelector('small').textContent=n;
+      b.setAttribute('aria-pressed',on);
+      b.disabled = !n && !on;
+    });
+  }
+}
 
 const sil = () => `<svg viewBox="0 0 300 200" aria-hidden="true"><rect width="300" height="200" fill="#f5f5f5"/><path d="M40 128c3-16 15-22 34-25l30-22c12-9 26-12 44-12h30c20 0 32 6 45 20l15 15c20 3 31 9 33 25v11H40z" fill="#e4e4e4"/><circle cx="88" cy="140" r="17" fill="#c8cacc"/><circle cx="212" cy="140" r="17" fill="#c8cacc"/></svg>`;
 
 const grid = document.getElementById('grid');
+const note = document.getElementById('note');
 function render(){
-  const q = st.q.toLowerCase();
-  const list = cars.filter(c=>(st.brand==='Всі'||c.brand===st.brand)&&(st.fuel==='Всі'||c.fuelT===st.fuel)&&(!q||(c.title+' '+c.spec).toLowerCase().includes(q)));
+  updatePills();
+  const list = cars.filter(c=>mB(c)&&mF(c)&&mQ(c));
   list.sort({new:(a,b)=>a.i-b.i,pa:(a,b)=>a.uah-b.uah,pd:(a,b)=>b.uah-a.uah,km:(a,b)=>a.km-b.km,yr:(a,b)=>b.year-a.year||a.km-b.km}[st.sort]);
   document.getElementById('empty').hidden = list.length>0;
-  document.getElementById('note').textContent = `Знайдено авто: ${list.length}`;
+  const filtered = st.brand!==ALL||st.fuel!==ALL||st.q;
+  note.innerHTML = `Знайдено авто: ${list.length}` + (filtered?'<button type="button" id="reset">Скинути фільтри</button>':'');
   grid.innerHTML = list.map(c=>`<article class="card">
     <a class="ph" href="${esc(c.url)}" target="_blank" rel="noopener"><img loading="lazy" alt="${esc(c.title)}" src="${esc(c.img)}"></a>
     <h3 class="nm"><span class="md">${esc(c.name)}</span> ${esc(c.trim)}</h3>
@@ -211,6 +234,7 @@ function render(){
   </article>`).join('');
   grid.querySelectorAll('img').forEach(im=>im.addEventListener('error',()=>{im.outerHTML=sil()},{once:true}));
 }
+note.addEventListener('click',e=>{if(e.target.id!=='reset')return;st.brand=ALL;st.fuel=ALL;st.q='';document.getElementById('q').value='';render();});
 document.getElementById('q').addEventListener('input',e=>{st.q=e.target.value.trim();render();});
 document.getElementById('sort').addEventListener('change',e=>{st.sort=e.target.value;render();});
 
