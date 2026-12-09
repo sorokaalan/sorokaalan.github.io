@@ -20,12 +20,19 @@ button,input,select,textarea{font:inherit}
 .strip .wrap{display:flex;justify-content:flex-end;gap:20px;min-height:40px;align-items:center}
 .strip span{white-space:nowrap;display:inline-flex;gap:8px;align-items:center}
 .hd{border-bottom:1px solid var(--line);background:var(--bg)}
-.hd .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;min-height:64px}
-.brand{font-weight:600;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.2}
+.hd .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;min-height:72px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:14px;font-weight:600;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.2}
 .brand small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.logos{display:flex;align-items:center;gap:12px;flex:none}
+.logos img{display:block;width:auto}
+.logos .lt{height:34px}
+.logos .ll{height:52px;margin:-9px -6px}
+.logos i{width:1px;height:30px;background:var(--line)}
 .hd nav{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:14px;color:var(--ink);margin-left:auto}
 .hd nav a{text-decoration:none}
 .hd nav a:hover{color:var(--red)}
+.td{font-size:14px;color:var(--ink);text-decoration:none}
+@media(max-width:600px){.td{display:none}.brand{font-size:14px;gap:10px}.logos .lt{height:28px}.logos .ll{height:44px;margin:-8px -5px}}
 .crumbs{font-size:12px;color:var(--mute);padding-top:20px}
 .crumbs b{color:var(--ink);font-weight:500}
 .ttl{padding:48px 0 28px}
@@ -92,8 +99,8 @@ dialog::backdrop{background:rgb(21 21 27/.6)}
 <body>
 <div class="strip"><div class="wrap"><span>Відділ trade-in</span><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><a href="tel:+380677021771" style="text-decoration:none">+38 067 702 17 71</a></span></div></div>
 <header class="hd"><div class="wrap">
-  <a class="brand" href="#top">Тойота Центр Львів «Діамант»<small>Лексус Львів «Авто Преміум»</small></a>
-  <a href="#cars" style="font-size:14px;color:var(--ink);text-decoration:none">Записатись на тест-драйв →</a>
+  <a class="brand" href="#top"><span class="logos"><img class="lt" src="https://toyota.lviv.ua/uploads/1/8997-toyota_logo_1.svg" alt="Toyota"><i></i><img class="ll" src="https://cdn.prod.website-files.com/6b0abb275c10cde2fcbf30f6/6b12d13f23fab63149e76c98_%D0%9A%D0%B2%D0%B0%D0%B4%D1%80%D0%B0%D1%82%D0%B8%20(2).png" alt="Lexus"></span><span>Тойота Центр Львів «Діамант»<small>Лексус Львів «Авто Преміум»</small></span></a>
+  <a class="td" href="#cars">Записатись на тест-драйв →</a>
   <nav><a href="#cars">Авто з пробігом</a><a href="#trade">Трейд-ін</a><a href="#contacts">Контакти</a></nav>
 </div></header>
 <div class="wrap" id="top">
