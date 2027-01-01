@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T18:43:43.482Z",
+ "updated": "2027-01-01T00:33:08.438Z",
  "cars": [
   {
    "id": "40750007",
@@ -91,19 +91,6 @@
    "fuel": "Бензин, 1.99 л",
    "city": "Львів (Львівська)",
    "img": "https://cdn.riastatic.com/photosnew/auto/photo/lexus_nx__668943131fx.jpg"
-  },
-  {
-   "id": "40738040",
-   "url": "https://auto.ria.com/uk/auto_toyota_camry_40738040.html",
-   "title": "Toyota Camry 2025",
-   "spec": "IX покоління (XV80) • 2.5 D-4S AT (204 к.с.) • Comfort",
-   "usd": 33029,
-   "uah": 1504800,
-   "km": 34000,
-   "gear": "Автомат",
-   "fuel": "Бензин, 2.49 л",
-   "city": "Львів (Львівська)",
-   "img": "https://cdn.riastatic.com/photosnew/auto/photo/toyota_camry__666072592fx.jpg"
   },
   {
    "id": "40490760",
@@ -272,7 +259,7 @@
    "gear": "Автомат",
    "fuel": "Гібрид, 2.49 л",
    "city": "Львів (Львівська)",
-   "img": "https://cdn2.riastatic.com/photosnew/auto/photo/toyota_rav4__665351436fx.jpg"
+   "img": "https://cdn.riastatic.com/photosnew/auto/photo/toyota_rav4__665351436fx.jpg"
   },
   {
    "id": "40321342",
@@ -532,7 +519,7 @@
    "gear": "Автомат",
    "fuel": "Гібрид, 2.49 л",
    "city": "Львів (Львівська)",
-   "img": "https://cdn4.riastatic.com/photosnew/auto/photo/toyota_rav4__663448765fx.jpg"
+   "img": "https://cdn2.riastatic.com/photosnew/auto/photo/toyota_rav4__663448765fx.jpg"
   },
   {
    "id": "40756768",
@@ -545,7 +532,7 @@
    "gear": "Автомат",
    "fuel": "Бензин, 1.99 л",
    "city": "Львів (Львівська)",
-   "img": "https://cdn4.riastatic.com/photosnew/auto/photo/lexus_nx__666598642fx.jpg"
+   "img": "https://cdn3.riastatic.com/photosnew/auto/photo/lexus_nx__666598642fx.jpg"
   },
   {
    "id": "40384974",
@@ -558,7 +545,7 @@
    "gear": "Автомат",
    "fuel": "Бензин, 2.4 л",
    "city": "Львів (Львівська)",
-   "img": "https://cdn4.riastatic.com/photosnew/auto/photo/lexus_rx__656440999fx.jpg"
+   "img": "https://cdn3.riastatic.com/photosnew/auto/photo/lexus_rx__656440999fx.jpg"
   },
   {
    "id": "40756459",
@@ -571,7 +558,7 @@
    "gear": "Варіатор",
    "fuel": "Гібрид, 1.99 л",
    "city": "Львів (Львівська)",
-   "img": "https://cdn4.riastatic.com/photosnew/auto/photo/toyota_c-hr__666589372fx.jpg"
+   "img": "https://cdn3.riastatic.com/photosnew/auto/photo/toyota_c-hr__666589372fx.jpg"
   },
   {
    "id": "39979294",
@@ -584,7 +571,7 @@
    "gear": "Автомат",
    "fuel": "Дизель",
    "city": "Львів (Львівська)",
-   "img": "https://cdn4.riastatic.com/photosnew/auto/photo/audi_sq8__645410252fx.jpg"
+   "img": "https://cdn3.riastatic.com/photosnew/auto/photo/audi_sq8__645410252fx.jpg"
   },
   {
    "id": "40247111",
@@ -597,20 +584,7 @@
    "gear": "Автомат",
    "fuel": "Бензин, 2 л",
    "city": "Львів (Львівська)",
-   "img": "https://cdn4.riastatic.com/photosnew/auto/photo/lexus_rx__652670795fx.jpg"
-  },
-  {
-   "id": "40753150",
-   "url": "https://auto.ria.com/uk/auto_toyota_corolla_40753150.html",
-   "title": "Toyota Corolla 2025",
-   "spec": "XII покоління (FL) • 1.6 AT (132 к.с.) • Live",
-   "usd": 25022,
-   "uah": 1140000,
-   "km": 21000,
-   "gear": "Варіатор",
-   "fuel": "Бензин, 1.6 л",
-   "city": "Львів (Львівська)",
-   "img": "https://cdn4.riastatic.com/photosnew/auto/photo/toyota_corolla__666493980fx.jpg"
+   "img": "https://cdn3.riastatic.com/photosnew/auto/photo/lexus_rx__652670795fx.jpg"
   },
   {
    "id": "40752539",
@@ -623,7 +597,7 @@
    "gear": "Не вказано",
    "fuel": "Електро, 71.4 кВт·год",
    "city": "Львів (Львівська)",
-   "img": "https://cdn4.riastatic.com/photosnew/auto/photo/lexus_rz__666477738fx.jpg"
+   "img": "https://cdn3.riastatic.com/photosnew/auto/photo/lexus_rz__666477738fx.jpg"
   }
  ]
 }
